@@ -126,6 +126,10 @@ footer .fr{border-bottom:1px solid rgb(255 255 255/.35)}
 /* tool cells stretch so both columns end on the same line */
 @media(min-width:900px){.tt{display:flex;flex-direction:column}.tg{flex:1;grid-auto-rows:minmax(124px,1fr)}.tg>div{height:auto;padding:28px 20px}.tg>div:nth-last-child(-n+2){border-bottom:0}}
 .pp .scan{-webkit-mask:none;mask:none;font-weight:400}
+/* client row: balanced sizes, black until hover */
+.cl .lg1{width:126px;height:48.5px}.cl .lg2{width:56px;height:74px}.cl>a img{width:66px;height:auto;filter:grayscale(1) contrast(1.7);mix-blend-mode:multiply;transition:filter .35s}.cl path{transition:fill .35s}
+.cl>div:not(:hover) .lg1 path,.cl>div:not(:hover) .lg2 path:first-child{fill:#08090c}.cl>a:hover img,.cl>a:focus-visible img{filter:none}
+@media(max-width:899px){.cl .lg1{width:108px;height:41.5px}.cl .lg2{width:48px;height:63.5px}.cl>a img{width:58px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 14 14"><path d="M0 0h14v14h-3V5.1L2.1 14 0 11.9 8.9 3H0z"/></symbol></svg>
 <a class="skip" href="#pile">Skip to content</a>
