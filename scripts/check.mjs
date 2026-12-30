@@ -5,7 +5,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
-const pages = process.argv[3] ? process.argv[3].split(',') : ['/', '/our-services/', '/data-management-services/', '/data-analytics-visualization/', '/data-operations-services/', '/404.html'];
+const cases = ['data-optimization-for-system-migration', 'compliance-transparency-with-advanced-analytics', 'surgical-supply-chain-optimization-spend-analytics', 'pharmacy-inventory-forecasting', 'product-data-management-efficiency', 'optimizing-healthcare-inventory-distribution', 'healthcare-data-management-optimization'].map((s) => `/case-studies/${s}/`);
+const articles = ['data-analytics-outsourcing-vs-in-house-team', 'healthcare-data-migration-challenges', 'cleaning-healthcare-data', 'power-bi-vs-tableau', 'build-a-healthcare-analytics-dashboard', 'automation-reduces-manual-data-errors-healthcare'].map((s) => `/${s}/`);
+const all = ['/', '/our-services/', '/data-management-services/', '/data-analytics-visualization/', '/data-operations-services/', '/case-studies/', ...cases, '/blogs/', ...articles, '/about-us/', '/contact-us/', '/thank-you/', '/privacy-policy/', '/terms-conditions/', '/accessibility/', '/site-map/', '/404.html'];
+const pages = process.argv[3] ? process.argv[3].split(',') : all;
 const screens = {
   '23" desktop': [1920, 1080],
   '15" desktop': [1512, 982],
@@ -49,7 +52,7 @@ for (const path of pages) {
       const label = (e) => `${e.tagName.toLowerCase()}.${String(e.className.baseVal ?? e.className).split(' ')[0]} "${e.textContent.trim().slice(0, 30)}"`;
       const cut = [], small = [];
       for (const e of document.querySelectorAll('main h1,main h2,main h3,main p,main a,main button,main li,main td,main dd,footer a')) {
-        if (!seen(e) || e.closest('.mm-track,.mac,.tags,.chips,.mi-names,[aria-hidden=true],.vbg')) continue;
+        if (!seen(e) || e.closest('.mm-track,.mac,.hide,.tags,.chips,.mi-names,[aria-hidden=true],.vbg')) continue;
         if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline') cut.push(label(e));
         const b = e.getBoundingClientRect();
         if (b.width && (b.right > w + 2 || b.left < -2)) cut.push('outside ' + label(e));
@@ -64,6 +67,8 @@ for (const path of pages) {
     const ok = !errors.length && res.over <= 0 && !res.cut.length && !res.small.length;
     say(ok, `${name} ${width}x${height}`, ok ? '' : JSON.stringify({ errors, ...res }).slice(0, 700));
     if ([1512, 384].includes(width)) {
+      await p.evaluate(() => (window.lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0)));
+      await p.waitForTimeout(1200);
       await p.evaluate(axe);
       const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((x) => `${x.id} (${x.impact}) ${x.nodes.length}: ${x.nodes.slice(0, 3).map((n) => n.target + ' ' + (n.any[0]?.message || '').slice(0, 110)).join(' | ')}`));
       say(!v.length, `accessibility scan, ${v.length} issues`, v.length ? '\n        ' + v.join('\n        ') : '');

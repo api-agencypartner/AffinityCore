@@ -1,0 +1,418 @@
+/* Article template: contents at left, text in the middle, notes in the right margin */
+.ar-head {
+  display: grid;
+  grid-template-columns: 7.4fr 4.6fr;
+  min-height: min(64svh, 700px);
+  background: var(--blue);
+  color: #fff;
+}
+.ar-head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3.6vh, 44px) var(--g) clamp(24px, 3.6vh, 44px);
+}
+.ar-back {
+  align-self: flex-start;
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+  font-weight: 500;
+}
+.ar h1 {
+  max-width: 11.5em;
+  margin: auto 0 28px;
+  padding-top: 28px;
+  font-size: clamp(38px, 5vw, 92px);
+  text-wrap: pretty;
+}
+.ar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  font-weight: 500;
+}
+.ar-meta > span {
+  font-weight: 400;
+}
+.ar-pic {
+  position: relative;
+  margin: clamp(20px, 2.4vw, 44px) var(--g) clamp(20px, 2.4vw, 44px) 0;
+}
+.ar-pic[data-cover] {
+  margin: 0;
+}
+.ar-pic canvas,
+.ar-next-pic canvas {
+  position: absolute;
+  inset: 0;
+}
+.ar-short {
+  display: grid;
+  grid-template-columns: 2.6fr 9.4fr;
+  gap: 12px var(--g);
+  padding: clamp(36px, 4.4vw, 76px) var(--g) clamp(40px, 4.8vw, 84px);
+  background: var(--mist);
+}
+.ar-short h2 {
+  padding-top: 0.5em;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.ar-short p {
+  max-width: 34em;
+  font-size: clamp(22px, 2.15vw, 36px);
+  letter-spacing: -0.03em;
+  line-height: 1.26;
+  text-wrap: pretty;
+}
+.ar-body {
+  display: grid;
+  grid-template-columns: 2.6fr 9.4fr;
+  gap: var(--g);
+  padding: clamp(48px, 5vw, 90px) var(--g) clamp(48px, 5vw, 90px);
+}
+.ar-toc details {
+  position: sticky;
+  top: calc(var(--nav) + 28px);
+  max-height: calc(100svh - var(--nav) - 56px);
+  overflow-y: auto;
+}
+.ar-toc summary {
+  padding-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.ar-toc a {
+  display: block;
+  padding: 7px 14px 8px;
+  border-left: 2px solid var(--line);
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.3;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ar-toc a:hover {
+  color: var(--blue);
+}
+.ar-toc [aria-current] {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.ar-body article {
+  --text: minmax(0, 43em);
+  --note: clamp(190px, 17vw, 300px);
+}
+.ar-body section {
+  scroll-margin-top: 26px;
+}
+.ar-body section + section {
+  margin-top: clamp(48px, 4.6vw, 80px);
+}
+.ar-body h2 {
+  max-width: 16em;
+  margin-bottom: 20px;
+  font-size: clamp(30px, 3.1vw, 54px);
+  line-height: 1.04;
+}
+.ar-row {
+  display: grid;
+  grid-template-columns: var(--text) var(--note);
+  gap: clamp(28px, 4vw, 72px);
+  justify-content: space-between;
+}
+.ar-row p,
+.ar-ul li {
+  font-size: clamp(18px, 1.25vw, 20px);
+  line-height: 1.58;
+}
+.ar-row + .ar-row {
+  margin-top: 18px;
+}
+.ar-note {
+  align-self: start;
+  padding: 2px 0 4px 16px;
+  border-left: 2px solid var(--blue);
+  font-size: 16px;
+  line-height: 1.42;
+}
+.ar-note b {
+  display: block;
+  color: var(--blue);
+  font-weight: 500;
+}
+.ar-note a {
+  display: inline-block;
+  padding: 2px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ar-note a:hover {
+  color: var(--blue);
+}
+.ar-ul {
+  max-width: 43em;
+  margin: 18px 0;
+}
+.ar-ul li {
+  position: relative;
+  padding: 5px 0 5px 28px;
+}
+.ar-ul li::before {
+  content: '';
+  position: absolute;
+  top: 0.95em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--blue);
+}
+.ar-table {
+  margin: 30px 0;
+  overflow-x: auto;
+}
+.ar-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.ar-table caption {
+  padding-bottom: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+.ar-table th,
+.ar-table td {
+  padding: 13px 20px 14px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  line-height: 1.38;
+  vertical-align: top;
+}
+.ar-table thead > tr > * {
+  border-color: var(--ink);
+  font-weight: 500;
+}
+.ar-table tbody th {
+  font-weight: 500;
+}
+.ar-table tr:last-child > * {
+  border-bottom: 1px solid var(--line);
+}
+.ar-check,
+.ar-bars {
+  max-width: 50em;
+  margin: 30px 0;
+  padding: clamp(20px, 2vw, 34px);
+  background: #dfe8fb;
+}
+.ar-check h3,
+.ar-bars h3 {
+  margin-bottom: 14px;
+}
+.ar-check ol {
+  counter-reset: c;
+}
+.ar-check li {
+  display: grid;
+  grid-template-columns: 2.1em 1fr;
+  padding: 10px 0 11px;
+  border-top: 1px solid #b4c6ee;
+  counter-increment: c;
+  line-height: 1.42;
+}
+.ar-check li::before {
+  content: counter(c);
+  color: var(--blue);
+  font-weight: 500;
+}
+.ar-bars dl > div {
+  display: grid;
+  grid-template-columns: minmax(9em, 14em) 1fr;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 6px 0;
+}
+.ar-bars dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ar-bars i {
+  flex: 0 0 calc((100% - 8.4em) * var(--v));
+  height: 30px;
+  background: var(--blue);
+  transform-origin: 0 0;
+}
+.ar-bars figcaption {
+  margin-top: 14px;
+  color: var(--mute);
+  font-size: 15.5px;
+  line-height: 1.42;
+}
+.ar-service {
+  margin: 34px 0;
+  padding: clamp(24px, 2.6vw, 44px) clamp(20px, 2.4vw, 40px);
+  background: var(--ink);
+  color: #fff;
+}
+.ar-service p {
+  max-width: 30em;
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.ar-service div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin-top: 22px;
+}
+.ar-service .tl {
+  flex: 0 1 auto;
+}
+.ar .qa {
+  border-top: 1px solid var(--line);
+}
+.ar-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ar-next a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 24px;
+  padding: clamp(24px, 2.6vw, 46px) 70px clamp(24px, 2.6vw, 46px) var(--g);
+  background: #dfe8fb;
+  transition: background 0.3s;
+}
+.ar-next a + a {
+  background: #c9d9f8;
+}
+.ar-next a:hover {
+  background: #b9d0f8;
+}
+.ar-next-pic {
+  position: relative;
+  min-height: 170px;
+}
+.ar-next strong {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(22px, 2vw, 34px);
+  font-weight: 450;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.ar-next .sk {
+  position: absolute;
+  top: 34px;
+  right: 30px;
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 1199px) {
+  .ar-body,
+  .ar-short {
+    grid-template-columns: 3fr 9fr;
+  }
+}
+@media (max-width: 999px) {
+  .ar-body,
+  .ar-short,
+  .ar-next {
+    grid-template-columns: 1fr;
+  }
+  .ar-toc details {
+    position: static;
+    max-height: none;
+    border-block: 1px solid var(--ink);
+  }
+  .ar-toc summary {
+    padding: 16px 0;
+  }
+  .ar-toc ol {
+    padding-bottom: 18px;
+  }
+  .ar-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ar-note {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 899px) {
+  .ar-head {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .ar-pic,
+  .ar-pic[data-cover] {
+    height: 50vw;
+    max-height: 420px;
+    margin: 0 var(--g) 28px;
+  }
+  .ar-pic[data-cover] {
+    margin: 0;
+  }
+  .ar h1 {
+    margin-top: 0;
+    font-size: clamp(36px, 8.4vw, 72px);
+  }
+}
+@media (max-width: 599px) {
+  .ar-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    display: block;
+  }
+  .ar-table table,
+  .ar-table caption,
+  .ar-table tbody,
+  .ar-table tbody tr,
+  .ar-table tbody th,
+  .ar-table tbody td {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .ar-table caption {
+    padding-bottom: 14px;
+  }
+  .ar-table tbody tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .ar-table tr:last-child > * {
+    border: 0;
+  }
+  .ar-table tbody th {
+    margin-bottom: 4px;
+    font-size: 19px;
+  }
+  .ar-table tbody td {
+    display: grid;
+    grid-template-columns: 7.6em 1fr;
+    gap: 10px;
+    padding: 3px 0;
+  }
+  .ar-table td::before {
+    content: attr(data-label);
+    color: var(--mute);
+  }
+  .ar-bars dl > div {
+    grid-template-columns: 1fr;
+  }
+  .ar-next a {
+    grid-template-columns: 1fr;
+  }
+}

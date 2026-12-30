@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { CONTACT } from '@/lib/site';
+import { check, send } from '@/lib/send';
 import Arrow from './Arrow';
 
 const SERVICES = ['Data management', 'Data analytics and visualization', 'Data operations', 'Not sure yet'];
@@ -16,21 +17,17 @@ export default function ContactForm({
 
   const submit = (e) => {
     e.preventDefault();
-    const found = {};
-    let first = null;
-    for (const field of form.current.querySelectorAll('input,textarea')) {
-      if (field.checkValidity()) continue;
-      found[field.id] = field.type === 'email' && field.value ? 'Check the email address' : 'Please fill this in';
-      first ??= field;
-    }
+    const { errors: found, first } = check(form.current);
     setErrors(found);
     if (first) {
       setStatus('');
-      first.focus();
-      return;
+      return first.focus();
     }
-    // TODO before launch: send the message, then go to the thank-you page
-    setStatus('Preview only: nothing was sent. The live site will confirm here.');
+    const data = Object.fromEntries(new FormData(form.current));
+    setStatus('Sending');
+    send({ service: data.sv, name: data.nm, email: data.em, problem: data.wh }).catch(() =>
+      setStatus(`The message could not be sent. Please write to ${CONTACT.email}.`),
+    );
   };
   const state = (id) => ({ id, name: id, required: true, 'aria-invalid': !!errors[id], 'aria-describedby': `e-${id}` });
   const error = (id) => (

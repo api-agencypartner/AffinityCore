@@ -1,0 +1,337 @@
+/* Contact: the form writes a brief */
+.bf {
+  display: grid;
+  grid-template-columns: 6.6fr 5.4fr;
+  background: var(--blue);
+  color: #fff;
+}
+.bf-form {
+  padding: clamp(26px, 4.4vh, 56px) clamp(24px, 4vw, 80px) clamp(48px, 6vw, 100px) var(--g);
+}
+.bf h1 {
+  max-width: 10.5em;
+  font-size: clamp(42px, 4.7vw, 88px);
+}
+.bf-direct {
+  margin: 20px 0 14px;
+  font-size: clamp(17px, 1.25vw, 20px);
+}
+.bf-direct a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bf fieldset {
+  margin-top: 22px;
+  border: 0;
+}
+.bf legend {
+  padding-bottom: 10px;
+  font-weight: 500;
+}
+.bf-pick {
+  display: flex;
+  flex-wrap: wrap;
+}
+.bf-pick label {
+  position: relative;
+  flex: 1 1 0;
+  margin: 0 -1px -1px 0;
+  padding: 0;
+  cursor: pointer;
+}
+.bf-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.bf-pick span {
+  display: grid;
+  place-items: center start;
+  height: 100%;
+  min-height: 62px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.bf-pick.small label {
+  flex: 0 0 auto;
+}
+.bf-pick.small span {
+  min-height: 46px;
+  padding: 0 14px;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.bf-pick label:hover span {
+  background: rgb(255 255 255 / 0.14);
+}
+.bf-pick :checked + span {
+  background: #fff;
+  color: var(--blue);
+}
+.bf-pick :focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  z-index: 1;
+  position: relative;
+}
+.bf form > label,
+.bf-two label {
+  padding-top: 18px;
+}
+.bf-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+.bf-note {
+  font-weight: 500;
+}
+.bf-side {
+  background: #b9d0f8;
+  color: var(--ink);
+}
+.bf-paper {
+  position: sticky;
+  top: calc(var(--nav) + 34px);
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - var(--nav) - 68px), 780px);
+  margin: 34px var(--g) 34px 34px;
+  padding: clamp(22px, 2.2vw, 40px);
+  background: #fff;
+}
+.bf-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.bf-top b {
+  font-weight: 500;
+}
+.bf-say {
+  margin: clamp(22px, 2.6vw, 44px) 0;
+  font-size: clamp(28px, 2.9vw, 50px);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.bf-blank {
+  background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 2px no-repeat;
+  color: #6b7280;
+}
+.bf-paper dl {
+  margin-top: auto;
+}
+.bf-paper dl > div {
+  display: grid;
+  grid-template-columns: 6.4em 1fr;
+  gap: 12px;
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--line);
+}
+.bf-paper dt {
+  color: var(--mute);
+}
+.bf-paper dd {
+  overflow-wrap: anywhere;
+}
+.bf-problem {
+  max-height: 9.2em;
+  overflow: auto;
+  white-space: pre-line;
+}
+.bf-paper button {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 14px;
+  border: 0;
+  border-bottom: 1.5px solid currentColor;
+  background: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bf-paper button:hover {
+  color: var(--blue);
+}
+.cn {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 36px var(--g);
+  padding: clamp(72px, 8.5vw, 150px) var(--g);
+}
+.cn h2,
+.cd h2,
+.ck h2 {
+  font-size: clamp(40px, 4.9vw, 84px);
+}
+.cn > div {
+  display: flex;
+  flex-direction: column;
+}
+.cn-pic {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  margin-top: 30px;
+}
+.cn-pic canvas {
+  position: absolute;
+  inset: 0;
+}
+.cn li {
+  display: grid;
+  grid-template-columns: clamp(80px, 13vw, 230px) 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(20px, 2.2vw, 38px) 0;
+  border-top: 1px solid var(--ink);
+}
+.cn li:last-child {
+  border-bottom: 1px solid var(--ink);
+}
+.cn .scan {
+  color: var(--blue);
+  font-size: clamp(84px, 11vw, 190px);
+}
+.cn h3 {
+  font-size: clamp(26px, 2.5vw, 42px);
+  font-weight: 450;
+  letter-spacing: -0.045em;
+}
+.cn li p {
+  max-width: 46ch;
+  margin-top: 8px;
+}
+.cd {
+  padding: clamp(64px, 7.4vw, 124px) 0 0;
+  background: #dfe8fb;
+}
+.cd h2 {
+  padding: 0 var(--g) clamp(28px, 3.4vw, 60px);
+}
+.cd dl > div {
+  display: grid;
+  grid-template-columns: 2.6fr 9.4fr;
+  gap: 4px var(--g);
+  align-items: center;
+  padding: 16px var(--g) 20px;
+  border-top: 1px solid #b4c6ee;
+}
+.cd dt {
+  font-weight: 500;
+}
+.cd dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: clamp(26px, 4.1vw, 72px);
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+}
+.cd dd a {
+  overflow-wrap: anywhere;
+}
+.cd dd a:hover {
+  color: var(--blue);
+}
+.cd .sk {
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.2em;
+}
+.copy {
+  flex: none;
+  min-width: 92px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: none;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.copy:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.ck {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px var(--g);
+  padding: clamp(72px, 8.5vw, 150px) var(--g);
+}
+.ck > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px var(--g);
+}
+.ck p {
+  max-width: 44ch;
+  margin-top: 10px;
+}
+@media (max-width: 1099px) {
+  .bf {
+    grid-template-columns: 1fr;
+  }
+  .bf-form {
+    padding-right: var(--g);
+  }
+  .bf-paper {
+    position: static;
+    min-height: 0;
+    margin: 28px var(--g);
+  }
+}
+@media (max-width: 899px) {
+  .cn,
+  .ck,
+  .cd dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 599px) {
+  .bf-pick label {
+    flex-basis: 50%;
+  }
+  .bf-two,
+  .ck > div {
+    grid-template-columns: 1fr;
+  }
+  .bf-paper dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media print {
+  header,
+  footer,
+  .bf-form,
+  .bf-paper button,
+  .cn,
+  .cd,
+  .ck {
+    display: none !important;
+  }
+  .bf,
+  .bf-side {
+    display: block;
+    background: #fff;
+  }
+  .bf-paper {
+    margin: 0;
+    padding: 0;
+  }
+}

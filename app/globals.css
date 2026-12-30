@@ -567,7 +567,7 @@ form option {
 @media (min-width: 900px) {
   .fr > *,
   .fr button {
-    padding: 20px clamp(11px, 1.52vw, 24px);
+    padding: 20px clamp(8px, 1.14vw, 24px);
   }
 }
 @media (max-width: 899px) {
@@ -575,4 +575,12 @@ form option {
   form select {
     min-width: 0;
   }
+}
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

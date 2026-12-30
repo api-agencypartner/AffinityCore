@@ -33,6 +33,8 @@ export default function Footer() {
         <a href={hasForm(path) ? '#talk' : url('contact')}>Contact Us</a>
         <a href={url('privacy')}>Privacy Policy</a>
         <a href={url('terms')}>Terms</a>
+        <a href={url('access')}>Accessibility</a>
+        <a href={url('map')}>Site map</a>
         <MotionSwitch />
         <span>© 2026 AffinityCore</span>
       </div>
