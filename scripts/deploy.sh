@@ -6,7 +6,7 @@ NEXT_PUBLIC_BASE_PATH="${NEXT_PUBLIC_BASE_PATH-/AffinityCore}" npx next build
 touch out/.nojekyll
 work=$(mktemp -d)
 git worktree prune
-git fetch -q origin gh-pages
+git fetch -q origin gh-pages:refs/remotes/origin/gh-pages
 git worktree add -q -B gh-pages "$work" origin/gh-pages
 find "$work" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -r out/. "$work"/
