@@ -5,4 +5,4 @@
 :HL["/AffinityCore/_next/static/chunks/0o7hwc01h_4wv.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"healthcare-data-migration-challenges","s":["about-us","accessibility","blogs","case-studies","contact-us","data-analytics-visualization","data-management-services","data-operations-services","our-services","privacy-policy","site-map","terms-conditions","thank-you"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"cZGDmMgz0V-M2prvzcLXQ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"s5_DUH1hEA4yVMlezYtyL","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
