@@ -81,6 +81,7 @@ export default function Governance() {
         </div>
       </div>
       <div className="mg-how">
+        <div className="mg-pic" data-dots="caliper" role="img" aria-label="A caliper measuring a steel cube, with checked cubes in a row behind it" />
         {HOW.map(([title, text]) => (
           <div key={title}>
             <h3>{title}</h3>

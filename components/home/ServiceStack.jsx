@@ -61,7 +61,7 @@ export default function ServiceStack() {
                 <li>Secure storage and report automation</li>
                 <li>Backlogs and change requests</li>
               </ul>
-              <a className="tl" href={url('analytics')}>
+              <a className="tl" href={url('operations')}>
                 Managed data services
                 <Arrow />
               </a>

@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { PAGES, asset, url } from '@/lib/site';
+import { PAGES, asset, hasForm, url } from '@/lib/site';
 import Arrow from './Arrow';
 
 const SERVICES = [
@@ -34,7 +34,8 @@ export default function Header() {
   const menu = useRef(null);
   const here = (key) => (PAGES[key]?.path === path ? 'page' : undefined);
   const home = path === '/' ? '#top' : url('home');
-  const contact = path === '/contact-us/' ? url('contact') : '#talk';
+  // pages with their own form scroll to it
+  const contact = hasForm(path) ? '#talk' : url('contact');
   const items = (list) =>
     list.map(([key, label]) => (
       <a key={key} href={url(key)} aria-current={here(key)}>

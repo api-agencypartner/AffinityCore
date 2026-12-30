@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
-const pages = process.argv[3] ? process.argv[3].split(',') : ['/', '/data-management-services/'];
+const pages = process.argv[3] ? process.argv[3].split(',') : ['/', '/our-services/', '/data-management-services/', '/data-analytics-visualization/', '/data-operations-services/', '/404.html'];
 const screens = {
   '23" desktop': [1920, 1080],
   '15" desktop': [1512, 982],

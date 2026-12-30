@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { url } from '@/lib/site';
+import { hasForm, url } from '@/lib/site';
 
 /* Pauses or restarts every animation on the site and remembers the choice. */
 function MotionSwitch() {
@@ -30,7 +30,7 @@ export default function Footer() {
         <a href={url('services')}>Our Services</a>
         <a href={url('about')}>About Us</a>
         <a href={url('blog')}>Insights</a>
-        <a href={path === '/contact-us/' ? url('contact') : '#talk'}>Contact Us</a>
+        <a href={hasForm(path) ? '#talk' : url('contact')}>Contact Us</a>
         <a href={url('privacy')}>Privacy Policy</a>
         <a href={url('terms')}>Terms</a>
         <MotionSwitch />
