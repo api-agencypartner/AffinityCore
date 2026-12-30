@@ -1,0 +1,8 @@
+:HL["/AffinityCore/_next/static/chunks/03gsxaozoutxb.css","style"]
+:HL["/AffinityCore/_next/static/chunks/0iwh8cch90a22.css","style"]
+:HL["/AffinityCore/_next/static/chunks/32oiff1hvze_2.css","style"]
+:HL["/AffinityCore/fonts/host.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/AffinityCore/_next/static/chunks/0o7hwc01h_4wv.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"data-operations-services","h":96,"c":"$Q2"}]]
+0:{"b":"h_vbpFqcHSBDzo-Xgr5jA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,8766,a=>{"use strict";a.i(89970),a.i(83495),a.i(75324),a.S([73292,"Dots,X,loadMap,s"])}]);

@@ -1,7 +1,7 @@
 :HL["/AffinityCore/_next/static/chunks/03gsxaozoutxb.css","style"]
 :HL["/AffinityCore/_next/static/chunks/3uicpnbnxtzxr.css","style"]
 :HL["/AffinityCore/fonts/host.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/AffinityCore/img/hipaa.png","image"]
+:HL["/AffinityCore/_next/static/chunks/0o7hwc01h_4wv.css","style"]
 :HL["/AffinityCore/img/laptop.jpg","image"]
 :HL["/AffinityCore/img/powerbi.svg","image"]
 :HL["/AffinityCore/img/tableau.svg","image"]
@@ -11,6 +11,7 @@
 :HL["/AffinityCore/img/looker.svg","image"]
 :HL["/AffinityCore/img/gcp.svg","image"]
 :HL["/AffinityCore/img/redshift.svg","image"]
+:HL["/AffinityCore/img/hipaa.png","image"]
 :HL["/AffinityCore/img/cdmp.png","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"zN14-pNf9gFZFIBdeaCQB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"h_vbpFqcHSBDzo-Xgr5jA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
